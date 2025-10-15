@@ -10,6 +10,7 @@ interface AuthContextType {
   logout: () => void;
   isAuthenticated: boolean;
   isAdmin: boolean;
+  initialized: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -17,6 +18,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
     const savedToken = localStorage.getItem('auth_token');
@@ -26,6 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setToken(savedToken);
       setUser(JSON.parse(savedUser));
     }
+    setInitialized(true);
   }, []);
 
   const login = (newToken: string, newUser: User) => {
@@ -49,7 +52,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       login,
       logout,
       isAuthenticated: !!token && !!user,
-      isAdmin: user?.type === 'admin'
+      isAdmin: user?.type === 'admin',
+      initialized,
     }}>
       {children}
     </AuthContext.Provider>

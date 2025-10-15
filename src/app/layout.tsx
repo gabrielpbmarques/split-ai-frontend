@@ -26,7 +26,7 @@ export default function RootLayout({
             <AgentsProvider>
               <div className="min-h-screen bg-background mesh-bg">
                 <Header />
-                <main className="container mx-auto p-4 relative z-10">
+                <main className="container mx-auto p-4 relative z-10 flex justify-center">
                   {children}
                 </main>
               </div>

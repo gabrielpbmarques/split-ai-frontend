@@ -112,3 +112,22 @@ export interface ReportDetail {
 }
 
 export interface ReportListItem extends ReportDetail {}
+
+export interface CreateOrganizationRequest {
+  name: string;
+  acronym: string;
+  email_domain: string;
+  contact_name: string;
+  contact_email: string;
+  created_by: string;
+  plan?: string;
+}
+
+export interface SignUpRequest {
+  name: string;
+  email: string;
+  phone: string;
+  organization: string;
+  password: string;
+  confirmPassword: string;
+}

@@ -9,6 +9,8 @@ import {
   AgentListItem,
   ReportListItem,
   ReportDetail,
+  CreateOrganizationRequest,
+  SignUpRequest,
 } from '@/types';
 
 const AUTH_BASE_URL = process.env.NEXT_PUBLIC_AUTH_SERVICE_URL || 'http://localhost:4000';
@@ -306,6 +308,51 @@ class ApiService {
 
     const json = await response.json();
     return (json?.data ?? json) as ReportDetail;
+  }
+
+  async createOrganization(data: CreateOrganizationRequest, token: string): Promise<any> {
+    const response = await fetch(`${AGI_BASE_URL}/organization`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+      const error = await response.text();
+      throw new Error(error || 'Failed to create organization');
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    if (response.status === 204) return null;
+    const text = await response.text();
+    if (!text) return null;
+    if (contentType.includes('application/json')) return JSON.parse(text);
+    return text;
+  }
+
+  async signUp(data: SignUpRequest): Promise<any> {
+    const response = await fetch(`${AUTH_BASE_URL}/sign-up`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+      const error = await response.text();
+      throw new Error(error || 'Failed to sign up user');
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    if (response.status === 204) return null;
+    const text = await response.text();
+    if (!text) return null;
+    if (contentType.includes('application/json')) return JSON.parse(text);
+    return text;
   }
 }
 

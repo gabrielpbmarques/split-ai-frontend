@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
- 
+
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loading } from "@/components/ui/Loading";
 import { AgentInfoSection } from "@/components/pages/agent-form/AgentInfoSection";
@@ -11,6 +11,7 @@ import { DiretrizesSection } from "@/components/pages/agent-form/DiretrizesSecti
 import { ParserSection } from "@/components/pages/agent-form/ParserSection";
 import { StepIndicator } from "@/components/ui/step-indicator";
 import { AgentDetail, CreateAgentRequest, UpdateAgentRequest, AIInstructions } from "@/types";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 type AgentFormValues = {
   name: string;
@@ -230,141 +231,140 @@ export function AgentForm({ initial, submitting, error, submitLabel = "Salvar", 
   const isLastStep = currentStep === FORM_STEPS.length - 1;
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="space-y-8 mx-auto">
-      <header className="space-y-2 mb-8">
-        <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          Configurar Agente
-        </h2>
-      </header>
-
-      <StepIndicator steps={FORM_STEPS} currentStep={currentStep} />
-
-      {(error || localError) && (
-        <Alert variant="destructive" role="alert" aria-live="polite" className="liquid-glass border-red-500/30">
-          <AlertDescription>{error || localError}</AlertDescription>
-        </Alert>
-      )}
-
-      {currentStep === 0 && (
-        <div className="space-y-6">
-          
-          <AgentInfoSection
-            values={{
-              name: values.name,
-              agentIdentifier: values.agentIdentifier,
-              temperature: values.temperature,
-              withHistory: values.withHistory,
-            }}
-            onChange={(patch) => {
-              // Mark relevant fields as touched
-              if (patch.name !== undefined) setTouchedFields(prev => new Set(prev).add('name'));
-              if (patch.temperature !== undefined) setTouchedFields(prev => new Set(prev).add('temperature'));
-              setValues((v) => ({ ...v, ...patch }));
-            }}
-            submitting={submitting}
-            errors={formErrors}
-          />
-        </div>
-      )}
-
-      {currentStep === 1 && (
-        <div className="space-y-6">
-          
-          <div className="space-y-6">
-            <InstructionsSection
-              values={{
-                context: values.instructions?.context || (values.instructions as any)?.contexto || "",
-                objetivo: values.instructions?.objetivo || "",
-              }}
-              onChange={(k, v) => setInstructionField(k as any, v)}
-              submitting={submitting}
-            />
-            <DiretrizesSection
-              items={diretrizesList}
-              onAdd={addDiretriz}
-              onChangeText={updateDiretrizText}
-              onRemove={removeDiretriz}
-              submitting={submitting}
-            />
-          </div>
-        </div>
-      )}
-
-      {currentStep === 2 && (
-        <div className="space-y-6">
-          
-          <ParserSection
-            values={{
-              parserName: values.parserName,
-              parserDescription: values.parserDescription,
-              parserSchema: values.parserSchema,
-            }}
-            onChange={(patch) => setValues((v) => ({ ...v, ...patch }))}
-            submitting={submitting}
-            schemaInvalid={parsedSchema === "__invalid__"}
-          />
-        </div>
-      )}
-
-      {/* Navegação do Formulário */}
-      <div className="mt-8 pt-6 border-t border-border/20">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex gap-3">
-            {currentStep > 0 && (
-              <Button 
-                variant="outline" 
-                size="lg" 
-                type="button" 
-                onClick={handlePrevStep} 
-                disabled={submitting}
-                className="liquid-glass border-0 hover:liquid-glass-strong"
-              >
-                Voltar
-              </Button>
+    <div className="container max-w-4xl py-8 px-6">
+      <Card variant="liquid">
+        <CardHeader>
+          <CardTitle className="text-xl">Configurar Agente</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+            {(error || localError) && (
+              <Alert variant="destructive" role="alert" aria-live="polite" className="liquid-glass border-red-500/30">
+                <AlertDescription>{error || localError}</AlertDescription>
+              </Alert>
             )}
-          </div>
-          
-          {isLastStep ? (
-            <div className="flex flex-col items-center gap-3 md:flex-row md:flex-1 md:justify-center">
-              {!canSubmit && (
-                <span className="text-xs text-muted-foreground text-center">
-                  Verifique os campos obrigatórios e o JSON do parser.
-                </span>
-              )}
-              <Button
-                variant="liquid-primary"
-                className="w-full md:w-auto md:min-w-[200px]"
-                size="lg"
-                type="submit"
-                disabled={submitting || !canSubmit}
-              >
-                {submitting ? (
-                  <div className="flex items-center gap-2">
-                    <Loading size="sm" />
-                    <span>Salvando...</span>
+
+            <div className="mb-2">
+              <StepIndicator steps={FORM_STEPS} currentStep={currentStep} />
+            </div>
+
+            {currentStep === 0 && (
+              <div className="space-y-6">
+                <AgentInfoSection
+                  values={{
+                    name: values.name,
+                    agentIdentifier: values.agentIdentifier,
+                    temperature: values.temperature,
+                    withHistory: values.withHistory,
+                  }}
+                  onChange={(patch) => {
+                    if (patch.name !== undefined) setTouchedFields(prev => new Set(prev).add('name'));
+                    if (patch.temperature !== undefined) setTouchedFields(prev => new Set(prev).add('temperature'));
+                    setValues((v) => ({ ...v, ...patch }));
+                  }}
+                  submitting={submitting}
+                  errors={formErrors}
+                />
+              </div>
+            )}
+
+            {currentStep === 1 && (
+              <div className="space-y-6">
+                <div className="space-y-6">
+                  <InstructionsSection
+                    values={{
+                      context: values.instructions?.context || (values.instructions as any)?.contexto || "",
+                      objetivo: values.instructions?.objetivo || "",
+                    }}
+                    onChange={(k, v) => setInstructionField(k as any, v)}
+                    submitting={submitting}
+                  />
+                  <DiretrizesSection
+                    items={diretrizesList}
+                    onAdd={addDiretriz}
+                    onChangeText={updateDiretrizText}
+                    onRemove={removeDiretriz}
+                    submitting={submitting}
+                  />
+                </div>
+              </div>
+            )}
+
+            {currentStep === 2 && (
+              <div className="space-y-6">
+                <ParserSection
+                  values={{
+                    parserName: values.parserName,
+                    parserDescription: values.parserDescription,
+                    parserSchema: values.parserSchema,
+                  }}
+                  onChange={(patch) => setValues((v) => ({ ...v, ...patch }))}
+                  submitting={submitting}
+                  schemaInvalid={parsedSchema === "__invalid__"}
+                />
+              </div>
+            )}
+
+            <CardFooter className="px-0">
+              <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div className="flex gap-3">
+                  {currentStep > 0 && (
+                    <Button 
+                      variant="outline" 
+                      size="lg" 
+                      type="button" 
+                      onClick={handlePrevStep} 
+                      disabled={submitting}
+                      className="liquid-glass border-0 hover:liquid-glass-strong"
+                    >
+                      Voltar
+                    </Button>
+                  )}
+                </div>
+                {isLastStep ? (
+                  <div className="flex flex-col items-center gap-3 md:flex-row md:flex-1 md:justify-center">
+                    {!canSubmit && (
+                      <span className="text-xs text-muted-foreground text-center">
+                        Verifique os campos obrigatórios e o JSON do parser.
+                      </span>
+                    )}
+                    <Button
+                      variant="liquid-primary"
+                      className="w-full md:w-auto md:min-w-[200px]"
+                      size="lg"
+                      type="submit"
+                      disabled={submitting || !canSubmit}
+                    >
+                      {submitting ? (
+                        <div className="flex items-center gap-2">
+                          <Loading size="sm" />
+                          <span>Salvando...</span>
+                        </div>
+                      ) : (
+                        <span>{submitLabel}</span>
+                      )}
+                    </Button>
                   </div>
                 ) : (
-                  <span>{submitLabel}</span>
+                  <div className="flex justify-end md:flex-1">
+                    <Button 
+                      variant="liquid-primary" 
+                      size="lg" 
+                      type="button" 
+                      onClick={handleNextStep} 
+                      disabled={submitting}
+                      className="w-full md:w-auto md:min-w-[120px]"
+                    >
+                      Próximo
+                    </Button>
+                  </div>
                 )}
-              </Button>
-            </div>
-          ) : (
-            <div className="flex justify-end md:flex-1">
-              <Button 
-                variant="liquid-primary" 
-                size="lg" 
-                type="button" 
-                onClick={handleNextStep} 
-                disabled={submitting}
-                className="w-full md:w-auto md:min-w-[120px]"
-              >
-                Próximo
-              </Button>
-            </div>
-          )}
-        </div>
-      </div>
-    </form>
+              </div>
+            </CardFooter>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
 

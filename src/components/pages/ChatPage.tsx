@@ -193,18 +193,13 @@ export function ChatPage() {
   }
 
   return (
-    <div className="flex flex-col h-[calc(100vh-152px)] p-6">
+    <div className="container max-w-6xl mx-auto h-[calc(100vh-152px)]">
       <Card variant="liquid" className="flex flex-col h-full glass-reflect">
         <CardHeader className="pb-3 flex-shrink-0">
-          <CardTitle className="flex items-center space-x-3 mb-4">
-            <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
-              <Bot className="h-4 w-4 text-white" />
-            </div>
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Chat com IA
-            </span>
+          <CardTitle className="text-xl">
+            Chat com IA
           </CardTitle>
-          
+
           <div className="flex items-center gap-3">
             <AgentSelector
               selectedAgentId={selectedAgentId}
@@ -217,7 +212,7 @@ export function ChatPage() {
               disabled={!selectedAgentId || isLoading || isCreatingSession}
               variant="liquid"
               className="rounded-2xl px-4"
-           >
+            >
               <RefreshCcw className="h-4 w-4 mr-2" />
               Nova sessão
             </Button>
@@ -236,8 +231,8 @@ export function ChatPage() {
                     {selectedAgentId ? "Inicie uma conversa com a IA" : "Selecione um agente para começar"}
                   </p>
                   <p className="text-sm opacity-70 mt-2">
-                    {selectedAgentId 
-                      ? "Digite sua mensagem abaixo para começar" 
+                    {selectedAgentId
+                      ? "Digite sua mensagem abaixo para começar"
                       : "Escolha um agente no seletor acima"
                     }
                   </p>
@@ -256,21 +251,18 @@ export function ChatPage() {
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`flex ${
-                  message.isUser ? "justify-end" : "justify-start"
-                }`}
+                className={`flex ${message.isUser ? "justify-end" : "justify-start"
+                  }`}
               >
                 <div
-                  className={`flex items-start space-x-2 max-w-[80%] ${
-                    message.isUser ? "flex-row-reverse space-x-reverse" : ""
-                  }`}
+                  className={`flex items-start space-x-2 max-w-[80%] ${message.isUser ? "flex-row-reverse space-x-reverse" : ""
+                    }`}
                 >
                   <div
-                    className={`flex-shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-200 ${
-                      message.isUser
-                        ? "bg-gradient-to-br from-blue-500 to-purple-600 text-white"
-                        : "liquid-glass border-0"
-                    }`}
+                    className={`flex-shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-200 ${message.isUser
+                      ? "bg-gradient-to-br from-blue-500 to-purple-600 text-white"
+                      : "liquid-glass border-0"
+                      }`}
                   >
                     {message.isUser ? (
                       <User className="h-4 w-4" />
@@ -280,11 +272,10 @@ export function ChatPage() {
                   </div>
 
                   <div
-                    className={`rounded-2xl px-4 py-3 shadow-lg transition-all duration-200 hover:shadow-xl ${
-                      message.isUser
-                        ? "bg-gradient-to-br from-blue-500 to-purple-600 text-white"
-                        : "liquid-glass-strong border-0 text-foreground"
-                    }`}
+                    className={`rounded-2xl px-4 py-3 shadow-lg transition-all duration-200 hover:shadow-xl ${message.isUser
+                      ? "bg-gradient-to-br from-blue-500 to-purple-600 text-white"
+                      : "liquid-glass-strong border-0 text-foreground"
+                      }`}
                   >
                     {!message.isUser && message.content === "" && isLoading ? (
                       <div className="flex items-center space-x-3 py-2">

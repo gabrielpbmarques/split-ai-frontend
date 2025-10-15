@@ -32,9 +32,23 @@ const navigationItems = [
     adminOnly: false
   },
   {
-    href: '/agents/new/attendant',
+    href: '/attendants/new',
     label: 'Novo Atendente',
     icon: Plus,
+    requiresAuth: true,
+    adminOnly: false
+  },
+  {
+    href: '/organizations/new',
+    label: 'Nova Organização',
+    icon: Plus,
+    requiresAuth: true,
+    adminOnly: false
+  },
+  {
+    href: '/sign-up',
+    label: 'Cadastrar Usuário',
+    icon: User,
     requiresAuth: true,
     adminOnly: false
   },
@@ -42,7 +56,7 @@ const navigationItems = [
     href: '/upload-sources',
     label: 'Upload Fontes',
     icon: Upload,
-    requiresAuth: false,
+    requiresAuth: true,
     adminOnly: false
   }
 ];
@@ -63,7 +77,7 @@ export function Header() {
     setMounted(true);
   }, []);
 
-  const filteredItems = navigationItems.filter((item) => isAuthenticated && (!item.adminOnly || isAdmin));
+  const filteredItems = navigationItems.filter((item) => (item.requiresAuth ? isAuthenticated : true));
 
   if (!mounted) {
     return (
