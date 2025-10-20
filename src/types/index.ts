@@ -1,7 +1,7 @@
 export interface User {
   id: string;
   email: string;
-  type: string;
+  role: string;
   name?: string;
 }
 
@@ -51,6 +51,7 @@ export interface AgentDetail {
   model: string | null;
   temperature: number | null;
   withHistory: boolean;
+  sites?: string[] | null;
   parser: {
     name: string | null;
     description: string | null;
@@ -67,6 +68,7 @@ export interface CreateAgentRequest {
   temperature?: number | null;
   withHistory?: boolean;
   instructions: AIInstructions;
+  sites?: string[] | null;
   parser?: {
     name: string;
     description: string;
@@ -81,6 +83,7 @@ export interface UpdateAgentRequest {
   temperature?: number | null;
   withHistory?: boolean;
   instructions?: AIInstructions;
+  sites?: string[] | null;
   parser?: {
     name: string;
     description: string;

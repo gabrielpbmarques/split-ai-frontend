@@ -3,12 +3,14 @@
 import React from "react";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
+import { Textarea } from "@/components/ui/textarea";
 
 type AgentInfoValues = {
   name: string;
   agentIdentifier: string;
   temperature: string;
   withHistory: boolean;
+  sitesText?: string;
 };
 
 type AgentInfoSectionProps = {
@@ -62,6 +64,23 @@ export function AgentInfoSection({
               disabled={submitting}
               className="liquid-glass border-0 focus:liquid-glass-strong focus:ring-2 focus:ring-blue-500/20 transition-all duration-200"
             />
+          </div>
+
+          <div className="space-y-2 md:col-span-2">
+            <label className="text-sm font-medium" htmlFor="agent-sites">
+              Sites para consultar (um por linha)
+            </label>
+            <Textarea
+              id="agent-sites"
+              value={values.sitesText || ""}
+              onChange={(e) => onChange({ sitesText: e.target.value })}
+              placeholder={`https://exemplo.com/sitemap.xml\nhttps://outro-site.com`}
+              disabled={submitting}
+              className="liquid-glass border-0 focus:liquid-glass-strong focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 min-h-[100px]"
+            />
+            <p className="text-xs text-muted-foreground">
+              Dica: informe a URL do sitemap.xml quando possível para melhor cobertura.
+            </p>
           </div>
         </div>
       </div>

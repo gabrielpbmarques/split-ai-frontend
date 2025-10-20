@@ -23,6 +23,7 @@ type AgentFormValues = {
   parserName: string;
   parserDescription: string;
   parserSchema: string;
+  sitesText?: string;
 };
 
 type AgentFormProps = {
@@ -56,6 +57,7 @@ export function AgentForm({ initial, submitting, error, submitLabel = "Salvar", 
     parserName: initial?.parser?.name || "",
     parserDescription: initial?.parser?.description || "",
     parserSchema: initial?.parser?.schema ? JSON.stringify(initial?.parser?.schema, null, 2) : "",
+    sitesText: Array.isArray(initial?.sites) ? (initial?.sites as string[]).join("\n") : "",
   });
 
   const [touchedFields, setTouchedFields] = useState<Set<string>>(new Set());
@@ -80,6 +82,7 @@ export function AgentForm({ initial, submitting, error, submitLabel = "Salvar", 
       parserName: initial?.parser?.name || "",
       parserDescription: initial?.parser?.description || "",
       parserSchema: initial?.parser?.schema ? JSON.stringify(initial?.parser?.schema, null, 2) : "",
+      sitesText: Array.isArray(initial?.sites) ? (initial?.sites as string[]).join("\n") : "",
     });
     const list = Array.isArray(initial?.instructions?.diretrizes)
       ? (initial?.instructions?.diretrizes as string[])
@@ -131,6 +134,11 @@ export function AgentForm({ initial, submitting, error, submitLabel = "Salvar", 
         .filter((s) => s.length > 0),
     };
 
+    const sites = (values.sitesText || "")
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+
     const base = {
       name: values.name.trim(),
       agentIdentifier: values.agentIdentifier.trim() || null,
@@ -138,6 +146,7 @@ export function AgentForm({ initial, submitting, error, submitLabel = "Salvar", 
       temperature: values.temperature === "" ? null : Number(values.temperature),
       withHistory: Boolean(values.withHistory),
       instructions,
+      sites: sites.length ? sites : null,
       parser: values.parserName.trim()
         ? {
             name: values.parserName.trim(),
@@ -256,6 +265,7 @@ export function AgentForm({ initial, submitting, error, submitLabel = "Salvar", 
                     agentIdentifier: values.agentIdentifier,
                     temperature: values.temperature,
                     withHistory: values.withHistory,
+                    sitesText: values.sitesText,
                   }}
                   onChange={(patch) => {
                     if (patch.name !== undefined) setTouchedFields(prev => new Set(prev).add('name'));

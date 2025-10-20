@@ -22,7 +22,7 @@ const navigationItems = [
     label: 'Agentes',
     icon: Bot,
     requiresAuth: true,
-    adminOnly: false
+    adminOnly: true
   },
   {
     href: '/reports',
@@ -36,21 +36,21 @@ const navigationItems = [
     label: 'Novo Atendente',
     icon: Plus,
     requiresAuth: true,
-    adminOnly: false
+    adminOnly: true
   },
   {
     href: '/organizations/new',
     label: 'Nova Organização',
     icon: Plus,
     requiresAuth: true,
-    adminOnly: false
+    adminOnly: true
   },
   {
     href: '/sign-up',
     label: 'Cadastrar Usuário',
     icon: User,
     requiresAuth: true,
-    adminOnly: false
+    adminOnly: true
   },
   {
     href: '/upload-sources',
@@ -77,7 +77,7 @@ export function Header() {
     setMounted(true);
   }, []);
 
-  const filteredItems = navigationItems.filter((item) => (item.requiresAuth ? isAuthenticated : true));
+  const filteredItems = navigationItems.filter((item) => ((item.requiresAuth && isAuthenticated) && (item.adminOnly ? isAdmin : true)));
 
   if (!mounted) {
     return (
@@ -119,7 +119,7 @@ export function Header() {
 
           {/* Navegação Integrada */}
           {isAuthenticated && filteredItems.length > 0 && (
-            <nav className="hidden md:flex items-center space-x-2">
+            <nav className="hidden md:flex items-center space-x-2 gap-[8px]">
               {filteredItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = pathname === item.href;
@@ -129,9 +129,9 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      'flex items-center space-x-2 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 relative overflow-hidden group',
+                      'flex items-center space-x-2 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 relative overflow-hidden group gap-[2px]',
                       isActive
-                        ? 'liquid-glass-strong text-foreground border border-blue-500/30 shadow-neon'
+                        ? 'liquid-glass-strong text-foreground border border-blue-500/30 shadow-neon ml-[0px]'
                         : 'text-muted-foreground hover:text-foreground liquid-glass hover:liquid-glass-strong hover:scale-105'
                     )}
                   >
